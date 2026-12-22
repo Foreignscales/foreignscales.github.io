@@ -16,12 +16,37 @@ const serif = Instrument_Serif({
   display: "swap",
 });
 
+const title = "Foreignscales — Frontier AI, Editorial & Open Builder Studio";
+const description =
+  "Packages, scripts, prompts, and how-to guides for builders. Frontier AI, editorial essays, and an open builder studio.";
+
 export const metadata: Metadata = {
-  title: "Foreignscales — Henry",
-  description:
-    "Packages, scripts, prompts, and how-to guides for builders. Portfolio of Henry, @Foreignscales.",
+  metadataBase: new URL("https://foreignscales.github.io"),
+  title,
+  description,
   authors: [{ name: "Henry", url: "https://x.com/foreignscales" }],
   icons: { icon: "/media/crest-gold-mask.png" },
+  openGraph: {
+    title,
+    description,
+    url: "https://foreignscales.github.io",
+    siteName: "Foreignscales",
+    type: "website",
+    images: [
+      {
+        url: "/media/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Foreignscales — Frontier AI, Editorial & Open Builder Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/media/og-card.png"],
+  },
 };
 
 export const viewport: Viewport = {

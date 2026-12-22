@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
+import { PromptConfigurator } from "@/components/PromptConfigurator";
+import { StackExport } from "@/components/StackExport";
+import { SwarmCalculator } from "@/components/SwarmCalculator";
 import { Tilt } from "@/components/Tilt";
 import { copyText } from "@/lib/copy";
 import { deskRepo, githubProfile } from "@/lib/content";
@@ -12,10 +15,13 @@ import {
 } from "@/lib/toolkit";
 import { cn } from "@/lib/cn";
 
+const defaultStack = ["research-desk", "paper-desk", "launch-scorecard"];
+
 export function BuilderToolkit() {
   const [category, setCategory] = useState<ToolkitCategory>("All");
   const [openId, setOpenId] = useState<string | null>(toolkitItems[0].id);
   const [copied, setCopied] = useState("");
+  const [stack, setStack] = useState<string[]>(defaultStack);
 
   const visible = useMemo(
     () =>
@@ -25,11 +31,19 @@ export function BuilderToolkit() {
     [category],
   );
 
+  const selectedModules = toolkitItems
+    .filter((item) => stack.includes(item.id))
+    .map((item) => ({ title: item.title, badge: item.badge }));
+
   async function onCopy(id: string, value: string) {
     const ok = await copyText(value);
     if (!ok) return;
     setCopied(id);
     window.setTimeout(() => setCopied((current) => (current === id ? "" : current)), 1600);
+  }
+
+  function toggleStack(id: string) {
+    setStack((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
   }
 
   return (
@@ -61,9 +75,12 @@ export function BuilderToolkit() {
           ))}
         </div>
 
+        <StackExport modules={selectedModules} count={stack.length} />
+
         <div className="toolkit-grid">
           {visible.map((item) => {
             const open = openId === item.id;
+            const inStack = stack.includes(item.id);
             return (
               <Tilt key={item.id} className="toolkit-card">
                 <article>
@@ -89,6 +106,14 @@ export function BuilderToolkit() {
                     >
                       {open ? "Close" : item.expandLabel}
                     </button>
+                    <button
+                      type="button"
+                      className={cn("pill", inStack && "is-stacked")}
+                      aria-pressed={inStack}
+                      onClick={() => toggleStack(item.id)}
+                    >
+                      {inStack ? "In Stack" : "+ Add to Stack"}
+                    </button>
                     {item.href ? (
                       <a className="pill" href={item.href} target="_blank" rel="noopener noreferrer">
                         {item.hrefLabel ?? "Open"} <ArrowUpRight />
@@ -107,6 +132,9 @@ export function BuilderToolkit() {
             );
           })}
         </div>
+
+        <PromptConfigurator />
+        <SwarmCalculator />
 
         <aside id="github" className="repo">
           <div className="repo-copy">
