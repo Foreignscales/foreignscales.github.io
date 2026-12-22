@@ -1,0 +1,45 @@
+export function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="hero-grid" aria-hidden />
+      <div className="hero-inner wrap">
+        <div className="hero-kicker">
+          <span className="crest">
+            <img
+              src="/media/crest-gold-mask.png"
+              alt="Shattered gold mask crest of Henry, Foreignscales"
+              width={1024}
+              height={1024}
+            />
+          </span>
+          <p>
+            <span>Henry</span>
+            <span className="dot" aria-hidden />
+            <span>@Foreignscales</span>
+          </p>
+        </div>
+        <h1>
+          Explore the
+          <br />
+          <em>frontier</em>
+          <br />
+          in public.
+        </h1>
+        <p className="lede">AI systems, cinematic reels, and open builder workflows.</p>
+        <p className="role">AI builder, visual director, and trading-systems creator.</p>
+      </div>
+      <a className="discover" href="#pillars">
+        <svg className="discover-spin" viewBox="0 0 120 120" aria-hidden>
+          <defs>
+            <path id="discover-circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+          </defs>
+          <text>
+            <textPath href="#discover-circle">DISCOVER · SCROLL · DISCOVER · SCROLL ·</textPath>
+          </text>
+        </svg>
+        <span className="discover-core">↓</span>
+        <span className="sr-only">Discover the theme pillars</span>
+      </a>
+    </section>
+  );
+}
