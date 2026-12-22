@@ -1,8 +1,8 @@
 # Foreignscales
 
-Portfolio and builder hub for Henry ([@Foreignscales](https://x.com/foreignscales)).
+Builder hub for Henry ([@Foreignscales](https://x.com/foreignscales)).
 
-AI systems, cinematic reels, and open builder workflows.
+Packages, scripts, prompts, how-to guides, cinematic reels, and open workflows.
 
 ## Develop
 
@@ -15,9 +15,10 @@ npm run dev
 
 ```bash
 npm run build
-npm start
 ```
+
+The static export lands in `out/`.
 
 ## Media
 
-The banner, gold-mask crest, editorial covers, and five reels live in `public/media/`. Reel posters in `public/media/posters/` are stills taken from those reels.
+Arch videos, reel files, posters, and editorial plates live in `public/media/`.

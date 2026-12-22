@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { IconMuted, IconNext, IconPause, IconPlay, IconPrev, IconSound } from "@/components/icons";
+import { Tilt } from "@/components/Tilt";
 import { orbitCards, reels } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -117,7 +118,7 @@ export function Reels() {
       <div className="wrap reels-grid">
         <div className="reels-copy">
           <p className="eyebrow">
-            <span>02</span> 35mm gate
+            <span>03</span> 35mm gate
           </p>
           <h2>Five reels. One frame.</h2>
           <p>
@@ -125,11 +126,13 @@ export function Reels() {
           </p>
           <div className="orbit">
             {orbitCards.map((card, cardIndex) => (
-              <article key={card.label} className="glass-card" style={{ animationDelay: `${cardIndex * -1.4}s` }}>
-                <strong>{card.value}</strong>
-                <span>{card.label}</span>
-                <em>{card.note}</em>
-              </article>
+              <Tilt key={card.label}>
+                <article className="glass-card" style={{ animationDelay: `${cardIndex * -1.4}s` }}>
+                  <strong>{card.value}</strong>
+                  <span>{card.label}</span>
+                  <em>{card.note}</em>
+                </article>
+              </Tilt>
             ))}
           </div>
         </div>

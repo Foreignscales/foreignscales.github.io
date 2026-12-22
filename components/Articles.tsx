@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "@/components/icons";
+import { Tilt } from "@/components/Tilt";
 import { articles } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -10,7 +11,7 @@ export function Articles() {
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">
-            <span>03</span> Essays
+            <span>04</span> Essays
           </p>
           <div>
             <h2>Written to be read closely.</h2>
@@ -18,7 +19,7 @@ export function Articles() {
           </div>
         </div>
 
-        <article className="feature">
+        <Tilt className="feature">
           <a href={feature.href} target="_blank" rel="noopener noreferrer">
             <div className="story-media">
               {feature.image ? <img src={feature.image} alt={feature.imageAlt ?? ""} /> : null}
@@ -34,11 +35,11 @@ export function Articles() {
               </span>
             </div>
           </a>
-        </article>
+        </Tilt>
 
         <div className="story-grid">
           {rest.map((article) => (
-            <article key={article.id} className="story">
+            <Tilt key={article.id} className="story">
               <a href={article.href} target="_blank" rel="noopener noreferrer">
                 <div className={cn("story-media", article.plate === "type" && "is-type", article.contain && "is-contain")}>
                   {article.plate === "type" ? (
@@ -61,7 +62,7 @@ export function Articles() {
                   </span>
                 </div>
               </a>
-            </article>
+            </Tilt>
           ))}
         </div>
       </div>

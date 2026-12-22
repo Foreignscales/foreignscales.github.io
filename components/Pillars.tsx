@@ -138,6 +138,21 @@ export function Pillars() {
     return () => observer.disconnect();
   }, []);
 
+  function onArchTilt(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType !== "mouse" || reduce) return;
+    const node = event.currentTarget;
+    const rect = node.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    node.style.setProperty("--tilt-x", `${(0.5 - y) * 9}deg`);
+    node.style.setProperty("--tilt-y", `${(x - 0.5) * 11}deg`);
+  }
+
+  function resetArchTilt(event: React.PointerEvent<HTMLElement>) {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  }
+
   function onArchKey(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
     event.preventDefault();
@@ -177,6 +192,8 @@ export function Pillars() {
                 key={item.id}
                 className={cn("pillar", selected && "is-active", focal && "is-focal")}
                 style={{ "--spill": item.spill } as React.CSSProperties}
+                onPointerMove={onArchTilt}
+                onPointerLeave={resetArchTilt}
               >
                 <button
                   id={`pillar-${item.id}`}

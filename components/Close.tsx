@@ -2,10 +2,10 @@ import { ArrowUpRight } from "@/components/icons";
 import { githubProfile, xProfile } from "@/lib/content";
 
 const disciplines = [
+  { href: "#toolkit", label: "Toolkit" },
   { href: "#pillars", label: "AI Systems" },
   { href: "#reels", label: "Motion" },
   { href: "#github", label: "Trading" },
-  { href: "#workflows", label: "Workflows" },
 ];
 
 export function Close() {
@@ -13,16 +13,16 @@ export function Close() {
     <section className="close" id="contact">
       <div className="halo" aria-hidden />
       <div className="wrap close-inner">
-        <p className="eyebrow on-light">
-          <span>06</span> In the open
+        <p className="eyebrow">
+          <span>05</span> In the open
         </p>
         <h2>
           Built to be
           <br />
-          <em>read closely.</em>
+          <em>used closely.</em>
         </h2>
         <p className="close-lede">
-          Follow the essays, run the reels, copy a workflow, or open the paper desk and check the rules yourself.
+          Copy a prompt, run a script, open the paper desk, or read the essays. The work stays in public.
         </p>
         <ul className="discipline-row">
           {disciplines.map((item) => (
@@ -32,10 +32,10 @@ export function Close() {
           ))}
         </ul>
         <div className="close-actions">
-          <a className="pill pill-dark" href={xProfile} target="_blank" rel="noopener noreferrer">
+          <a className="pill pill-solid" href={xProfile} target="_blank" rel="noopener noreferrer">
             X / @Foreignscales <ArrowUpRight />
           </a>
-          <a className="pill pill-dark" href={githubProfile} target="_blank" rel="noopener noreferrer">
+          <a className="pill" href={githubProfile} target="_blank" rel="noopener noreferrer">
             GitHub / Foreignscales <ArrowUpRight />
           </a>
         </div>
@@ -43,7 +43,7 @@ export function Close() {
       <footer className="footer">
         <div className="wrap footer-bar">
           <span>Foreignscales</span>
-          <span>Henry · AI systems, cinematic reels, open workflows</span>
+          <span>Henry · packages, scripts, prompts, open workflows</span>
           <span>© {new Date().getFullYear()}</span>
         </div>
       </footer>

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Outfit } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({
+const sans = Inter({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -19,13 +19,13 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   title: "Foreignscales — Henry",
   description:
-    "AI systems, cinematic reels, and open builder workflows. Portfolio of Henry, @Foreignscales.",
+    "Packages, scripts, prompts, and how-to guides for builders. Portfolio of Henry, @Foreignscales.",
   authors: [{ name: "Henry", url: "https://x.com/foreignscales" }],
   icons: { icon: "/media/crest-gold-mask.png" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#080807",
+  themeColor: "#111317",
   width: "device-width",
   initialScale: 1,
 };
@@ -47,7 +47,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}

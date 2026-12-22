@@ -7,9 +7,9 @@ import { cn } from "@/lib/cn";
 
 const links = [
   { href: "#pillars", id: "pillars", label: "Pillars" },
+  { href: "#toolkit", id: "toolkit", label: "Toolkit" },
   { href: "#reels", id: "reels", label: "Reels" },
-  { href: "#articles", id: "articles", label: "Articles" },
-  { href: "#workflows", id: "workflows", label: "Workflows" },
+  { href: "#articles", id: "articles", label: "Essays" },
   { href: "#github", id: "github", label: "GitHub" },
 ];
 
@@ -61,8 +61,8 @@ export function Nav() {
 
   return (
     <header className={cn("nav", scrolled && "is-scrolled", open && "is-open")}>
-      <a className="skip" href="#pillars">
-        Skip to the pillars
+      <a className="skip" href="#toolkit">
+        Skip to the toolkit
       </a>
       <div className="nav-bar wrap">
         <a className="wordmark" href="#top">

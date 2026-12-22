@@ -5,18 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#080807",
-        ivory: "#f4efe6",
-        amber: "#e4a15a",
-        gold: "#e7d3b0",
-        mute: "#a3988c",
+        space: "#111317",
+        slate: "#181b21",
+        steel: "#22262f",
+        ice: "#7dd3fc",
+        amber: "#f59e0b",
+        silver: "#e8eef7",
       },
       fontFamily: {
-        sans: ["var(--font-outfit)", "sans-serif"],
+        sans: ["var(--font-sans)", "sans-serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
-      },
-      boxShadow: {
-        glass: "0 24px 60px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.18)",
       },
     },
   },
