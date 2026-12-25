@@ -2,8 +2,25 @@
 
 import { useEffect, useRef } from "react";
 
-type Star = { x: number; y: number; z: number; r: number; a: number };
-type Particle = { ring: number; t: number; speed: number; size: number };
+type Vec3 = { x: number; y: number; z: number };
+type Star = Vec3 & { r: number; a: number };
+type Mote = Vec3 & { r: number; warm: boolean; drift: number };
+
+function rotX(p: Vec3, a: number): Vec3 {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return { x: p.x, y: p.y * c - p.z * s, z: p.y * s + p.z * c };
+}
+function rotY(p: Vec3, a: number): Vec3 {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return { x: p.x * c + p.z * s, y: p.y, z: -p.x * s + p.z * c };
+}
+function rotZ(p: Vec3, a: number): Vec3 {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return { x: p.x * c - p.y * s, y: p.x * s + p.y * c, z: p.z };
+}
 
 export function OrbitalCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -25,19 +42,21 @@ export function OrbitalCanvas() {
     let scrollDepth = 0;
     const pointer = { x: 0.5, y: 0.42, tx: 0.5, ty: 0.42 };
 
-    const stars: Star[] = Array.from({ length: 110 }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      z: 0.25 + Math.random() * 0.75,
-      r: 0.4 + Math.random() * 1.3,
-      a: 0.25 + Math.random() * 0.7,
+    const stars: Star[] = Array.from({ length: 140 }, () => ({
+      x: (Math.random() - 0.5) * 1600,
+      y: (Math.random() - 0.5) * 1100,
+      z: 180 + Math.random() * 1400,
+      r: 0.5 + Math.random() * 1.6,
+      a: 0.25 + Math.random() * 0.75,
     }));
 
-    const particles: Particle[] = Array.from({ length: 36 }, (_, index) => ({
-      ring: index % 3,
-      t: Math.random() * Math.PI * 2,
-      speed: 0.0016 + (index % 5) * 0.00035,
-      size: 1.1 + (index % 3) * 0.5,
+    const motes: Mote[] = Array.from({ length: 48 }, () => ({
+      x: (Math.random() - 0.5) * 700,
+      y: (Math.random() - 0.5) * 480,
+      z: -40 + Math.random() * 280,
+      r: 0.8 + Math.random() * 1.8,
+      warm: Math.random() > 0.45,
+      drift: Math.random() * Math.PI * 2,
     }));
 
     const resize = () => {
@@ -50,55 +69,87 @@ export function OrbitalCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const drawHorizon = (parallaxX: number, parallaxY: number) => {
-      const cx = width * 0.5 + parallaxX * 18;
-      const cy = height * 1.08 + parallaxY * 10 + scrollDepth * 40;
-      const rx = width * 0.92;
-      const ry = height * 0.42;
-      const glow = ctx.createRadialGradient(cx, cy - ry * 0.72, ry * 0.1, cx, cy - ry * 0.2, rx);
-      glow.addColorStop(0, "rgba(125, 211, 252, 0.34)");
-      glow.addColorStop(0.35, "rgba(56, 189, 248, 0.14)");
-      glow.addColorStop(1, "rgba(17, 19, 23, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2);
-      ctx.fill();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx * 0.98, ry * 0.98, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = "rgba(186, 230, 253, 0.55)";
-      ctx.lineWidth = 1.4;
-      ctx.shadowColor = "rgba(125, 211, 252, 0.65)";
-      ctx.shadowBlur = 18;
-      ctx.stroke();
-      ctx.restore();
-
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx * 0.9, ry * 0.86, 0, Math.PI, Math.PI * 2);
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.18)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
+    const project = (p: Vec3, cx: number, cy: number, fov: number) => {
+      const z = p.z + 420;
+      const s = fov / Math.max(80, z);
+      return { x: cx + p.x * s, y: cy + p.y * s, s, z };
     };
 
     const drawRing = (
+      radius: number,
+      tiltX: number,
+      tiltY: number,
+      spin: number,
+      color: string,
+      glow: string,
       cx: number,
       cy: number,
-      rx: number,
-      ry: number,
-      rot: number,
-      color: string,
-      widthPx: number,
+      fov: number,
+      thickness: number,
     ) => {
+      const steps = 72;
+      const pts: { x: number; y: number; z: number; s: number }[] = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = (i / steps) * Math.PI * 2 + spin;
+        let p = { x: Math.cos(t) * radius, y: 0, z: Math.sin(t) * radius };
+        p = rotX(p, tiltX);
+        p = rotY(p, tiltY);
+        pts.push(project(p, cx, cy, fov));
+      }
       ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(rot);
       ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      pts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
       ctx.strokeStyle = color;
-      ctx.lineWidth = widthPx;
+      ctx.lineWidth = thickness;
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 12;
       ctx.stroke();
       ctx.restore();
+    };
+
+    const drawPrism = (cx: number, cy: number, fov: number, yaw: number, pitch: number) => {
+      const verts: Vec3[] = [
+        { x: 0, y: -46, z: 0 },
+        { x: 40, y: 0, z: 0 },
+        { x: 0, y: 0, z: 40 },
+        { x: -40, y: 0, z: 0 },
+        { x: 0, y: 0, z: -40 },
+        { x: 0, y: 46, z: 0 },
+      ].map((v) => rotY(rotX(v, pitch), yaw));
+
+      const faces = [
+        [0, 1, 2],
+        [0, 2, 3],
+        [0, 3, 4],
+        [0, 4, 1],
+        [5, 2, 1],
+        [5, 3, 2],
+        [5, 4, 3],
+        [5, 1, 4],
+      ];
+
+      const projected = verts.map((v) => project(v, cx, cy, fov));
+      const ordered = faces
+        .map((face) => ({
+          face,
+          z: (verts[face[0]].z + verts[face[1]].z + verts[face[2]].z) / 3,
+        }))
+        .sort((a, b) => b.z - a.z);
+
+      for (const item of ordered) {
+        const [a, b, c] = item.face.map((i) => projected[i]);
+        const shade = 0.28 + Math.max(0, item.z) / 180;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.lineTo(c.x, c.y);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${170 + shade * 50}, ${150 + shade * 40}, ${110 + shade * 30}, 0.55)`;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(232, 214, 170, 0.55)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
     };
 
     const frame = (now: number) => {
@@ -111,62 +162,84 @@ export function OrbitalCanvas() {
       pointer.x += (pointer.tx - pointer.x) * 0.06;
       pointer.y += (pointer.ty - pointer.y) * 0.06;
 
-      const autoX = coarse.matches && motion ? Math.sin(time * 0.35) * 0.08 : 0;
-      const autoY = coarse.matches && motion ? Math.cos(time * 0.28) * 0.05 : 0;
-      const px = (pointer.x - 0.5 + autoX) * (coarse.matches ? 10 : 28);
-      const py = (pointer.y - 0.5 + autoY) * (coarse.matches ? 8 : 18) + scrollDepth * 24;
+      const autoX = coarse.matches && motion ? Math.sin(time * 0.32) * 0.1 : 0;
+      const autoY = coarse.matches && motion ? Math.cos(time * 0.24) * 0.06 : 0;
+      const yaw = (pointer.x - 0.5 + autoX) * 0.7 + (motion ? time * 0.18 : 0);
+      const pitch = (pointer.y - 0.5 + autoY) * 0.45 + scrollDepth * 0.2;
+      const fov = Math.min(width, height) * 0.92;
+      const cx = width * (width < 700 ? 0.62 : 0.68);
+      const cy = height * (width < 700 ? 0.34 : 0.46);
 
       ctx.clearRect(0, 0, width, height);
       const bg = ctx.createLinearGradient(0, 0, 0, height);
-      bg.addColorStop(0, "#111317");
-      bg.addColorStop(0.55, "#181b21");
+      bg.addColorStop(0, "#0d1016");
+      bg.addColorStop(0.5, "#16141a");
       bg.addColorStop(1, "#111317");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, width, height);
 
-      for (const star of stars) {
-        const sx = ((star.x + px * 0.0008 * star.z) % 1 + 1) % 1;
-        const sy = ((star.y + py * 0.0008 * star.z + (motion ? time * 0.004 * star.z : 0)) % 1 + 1) % 1;
-        ctx.globalAlpha = Math.min(1, star.a * (0.75 + star.z * 0.45));
-        ctx.fillStyle = star.z > 0.7 ? "#e2e8f0" : "#94a3b8";
+      const horizon = ctx.createRadialGradient(width * 0.5, height * 1.05, 20, width * 0.5, height * 0.92, width * 0.7);
+      horizon.addColorStop(0, "rgba(245, 186, 92, 0.22)");
+      horizon.addColorStop(0.28, "rgba(125, 211, 252, 0.16)");
+      horizon.addColorStop(1, "rgba(17, 19, 23, 0)");
+      ctx.fillStyle = horizon;
+      ctx.fillRect(0, 0, width, height);
+
+      const sortedStars = stars
+        .map((star) => {
+          let p = rotY(rotX(star, pitch * 0.35), yaw * 0.25);
+          if (motion) p = { ...p, z: p.z - ((time * 18) % 1400) };
+          return { star, p: project(p, width * 0.5, height * 0.5, fov) };
+        })
+        .sort((a, b) => b.p.z - a.p.z);
+
+      for (const item of sortedStars) {
+        ctx.globalAlpha = item.star.a * Math.min(1, item.p.s * 1.4);
+        ctx.fillStyle = item.star.r > 1.4 ? "#f4e6c8" : "#c9d6e8";
         ctx.beginPath();
-        ctx.arc(sx * width, sy * height, star.r * star.z, 0, Math.PI * 2);
+        ctx.arc(item.p.x, item.p.y, item.star.r * item.p.s * 1.6, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
 
-      drawHorizon(px / 28, py / 18);
+      drawRing(168, 1.15, yaw * 0.4, time * 0.35, "rgba(214, 196, 150, 0.72)", "rgba(245, 186, 92, 0.45)", cx, cy, fov, 2.2);
+      drawRing(132, 0.35, 1.2 + yaw * 0.2, -time * 0.28, "rgba(186, 214, 230, 0.7)", "rgba(125, 211, 252, 0.4)", cx, cy, fov, 1.8);
+      drawRing(198, -0.7, 0.4, time * 0.16, "rgba(245, 186, 92, 0.55)", "rgba(245, 158, 11, 0.35)", cx, cy, fov, 1.5);
+      drawRing(96, 0.9, -0.6, -time * 0.42, "rgba(232, 238, 247, 0.55)", "rgba(226, 232, 240, 0.3)", cx, cy, fov, 1.4);
 
-      const cx = width * 0.62 + px;
-      const cy = height * 0.42 + py * 0.6;
-      const rings = [
-        { rx: width * 0.28, ry: height * 0.11, rot: -0.42 + (motion ? time * 0.05 : 0), color: "rgba(214, 224, 240, 0.42)" },
-        { rx: width * 0.36, ry: height * 0.15, rot: 0.28 - (motion ? time * 0.035 : 0), color: "rgba(125, 211, 252, 0.48)" },
-        { rx: width * 0.46, ry: height * 0.19, rot: -0.12 + (motion ? time * 0.022 : 0), color: "rgba(245, 158, 11, 0.32)" },
-      ];
+      drawPrism(cx, cy, fov, yaw, pitch);
 
-      rings.forEach((ring, index) => {
-        drawRing(cx, cy, ring.rx, ring.ry, ring.rot, ring.color, index === 1 ? 1.4 : 1);
-      });
+      const moteDraw = motes
+        .map((mote) => {
+          let p: Vec3 = { x: mote.x, y: mote.y, z: mote.z };
+          if (motion) {
+            p.x += Math.sin(time * 0.4 + mote.drift) * 8;
+            p.y += Math.cos(time * 0.3 + mote.drift) * 6;
+          }
+          p = rotY(rotX(p, pitch), yaw * 0.5);
+          return { mote, p: project(p, cx, cy, fov) };
+        })
+        .sort((a, b) => b.p.z - a.p.z);
 
-      for (const particle of particles) {
-        if (motion) particle.t += particle.speed;
-        const ring = rings[particle.ring];
-        const x = Math.cos(particle.t) * ring.rx;
-        const y = Math.sin(particle.t) * ring.ry;
-        const cos = Math.cos(ring.rot);
-        const sin = Math.sin(ring.rot);
-        const pxp = cx + x * cos - y * sin;
-        const pyp = cy + x * sin + y * cos;
-        ctx.fillStyle = particle.ring === 2 ? "rgba(245, 158, 11, 0.9)" : "rgba(186, 230, 253, 0.95)";
+      for (const item of moteDraw) {
+        ctx.globalAlpha = 0.35 + item.p.s;
+        ctx.fillStyle = item.mote.warm ? "#f0c27a" : "#d7e7f7";
         ctx.beginPath();
-        ctx.arc(pxp, pyp, particle.size, 0, Math.PI * 2);
+        ctx.arc(item.p.x, item.p.y, item.mote.r * item.p.s * 1.8, 0, Math.PI * 2);
         ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (width >= 760) {
+        ctx.fillStyle = "rgba(232, 214, 170, 0.55)";
+        ctx.font = "10px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillText("FS · ARMILLARY 05", cx - 168, cy + 168);
+        ctx.fillText("TUNGSTEN / ICE  ·  28.56°", cx + 42, cy - 150);
       }
     };
 
     const onPointer = (event: PointerEvent) => {
-      if (coarse.matches || reduce.matches) return;
+      if (reduce.matches) return;
       pointer.tx = event.clientX / Math.max(window.innerWidth, 1);
       pointer.ty = event.clientY / Math.max(window.innerHeight, 1);
     };
@@ -178,17 +251,22 @@ export function OrbitalCanvas() {
       scrollDepth = Math.min(1, Math.max(0, -rect.top / Math.max(rect.height, 1)));
     };
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-      },
-      { threshold: 0.05 },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+    }, { threshold: 0.05 });
 
     resize();
     observer.observe(canvas);
     window.addEventListener("resize", resize);
+    const onTouch = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      if (!touch) return;
+      pointer.tx = touch.clientX / Math.max(window.innerWidth, 1);
+      pointer.ty = touch.clientY / Math.max(window.innerHeight, 1);
+    };
+
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("touchmove", onTouch, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     raf = window.requestAnimationFrame(frame);
@@ -199,6 +277,7 @@ export function OrbitalCanvas() {
       observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("touchmove", onTouch);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);

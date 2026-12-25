@@ -1,4 +1,5 @@
 import { Articles } from "@/components/Articles";
+import { Atmosphere } from "@/components/Atmosphere";
 import { BuilderToolkit } from "@/components/BuilderToolkit";
 import { Close } from "@/components/Close";
 import { Hero } from "@/components/Hero";
@@ -10,6 +11,7 @@ import { Reveal } from "@/components/Reveal";
 export default function HomePage() {
   return (
     <>
+      <Atmosphere />
       <Nav />
       <main>
         <Hero />

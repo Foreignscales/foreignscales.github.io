@@ -5,6 +5,10 @@ export function Hero() {
     <section className="hero" id="top">
       <OrbitalCanvas />
       <div className="hero-grid" aria-hidden />
+      <div className="hero-telemetry" aria-hidden>
+        <span>FS · ARMILLARY 05</span>
+        <span>APOLLO / LEICA / 35MM</span>
+      </div>
       <div className="hero-inner wrap">
         <div className="hero-kicker">
           <span className="crest">

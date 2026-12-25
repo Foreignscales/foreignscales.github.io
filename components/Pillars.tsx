@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArchMedia } from "@/components/ArchMedia";
 import { ArrowUpRight } from "@/components/icons";
 import { pillars } from "@/lib/content";
 import { cn } from "@/lib/cn";
@@ -112,32 +113,6 @@ export function Pillars() {
     };
   }, []);
 
-  useEffect(() => {
-    const section = document.getElementById("pillars");
-    if (!section) return;
-    const videos = () => [...section.querySelectorAll<HTMLVideoElement>("video")];
-
-    const playAll = () => {
-      for (const video of videos()) {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
-        if (video.paused) video.play().catch(() => undefined);
-      }
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) playAll();
-        else videos().forEach((video) => video.pause());
-      },
-      { threshold: 0.18 },
-    );
-    observer.observe(section);
-    playAll();
-    return () => observer.disconnect();
-  }, []);
-
   function onArchTilt(event: React.PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" || reduce) return;
     const node = event.currentTarget;
@@ -209,16 +184,7 @@ export function Pillars() {
                   <ArchCrown grand={focal} />
                   <span className="arch-shell">
                     <span className="arch-void">
-                      <video
-                        className="arch-media"
-                        src={item.archVideo}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
-                        aria-hidden
-                      />
+                      <ArchMedia video={item.archVideo} poster={item.archPoster} />
                     </span>
                   </span>
                 </button>
