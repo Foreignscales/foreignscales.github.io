@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/media/og-card.png",
+        url: "https://foreignscales.github.io/media/og-card-v2.png",
         width: 1200,
         height: 630,
         alt: "Foreignscales — Frontier AI, Editorial & Open Builder Studio",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/media/og-card.png"],
+    images: ["https://foreignscales.github.io/media/og-card-v2.png"],
   },
 };
 
