@@ -136,6 +136,7 @@ export function BuilderToolkit() {
         <PromptConfigurator />
         <SwarmCalculator />
 
+        <Tilt>
         <aside id="github" className="repo">
           <div className="repo-copy">
             <p className="eyebrow">
@@ -156,6 +157,7 @@ export function BuilderToolkit() {
             <p className="fine">Paper research. Not a recommendation to buy or sell anything.</p>
           </div>
         </aside>
+        </Tilt>
       </div>
     </section>
   );

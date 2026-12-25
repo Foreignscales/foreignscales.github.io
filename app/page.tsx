@@ -25,7 +25,9 @@ export default function HomePage() {
         <Reveal>
           <Articles />
         </Reveal>
-        <Close />
+        <Reveal>
+          <Close />
+        </Reveal>
       </main>
     </>
   );

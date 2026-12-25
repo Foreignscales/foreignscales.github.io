@@ -137,8 +137,9 @@ export function Reels() {
           </div>
         </div>
 
+        <Tilt className="film-stage">
         <div
-          className="film-stage"
+          className="film-stage-inner"
           onKeyDown={onKeyDown}
           role="group"
           aria-label="Film reel player. Arrow keys change reels. Space plays. M toggles sound."
@@ -239,6 +240,7 @@ export function Reels() {
             ))}
           </div>
         </div>
+        </Tilt>
       </div>
     </section>
   );

@@ -25,7 +25,7 @@ export function Atmosphere() {
       x: Math.random(),
       y: Math.random(),
       z: 0.2 + Math.random() * 0.8,
-      r: 0.6 + Math.random() * 1.6,
+      r: 0.35 + Math.random() * 0.8,
       vx: (Math.random() - 0.5) * 0.00018,
       vy: -0.00008 - Math.random() * 0.00016,
       warm: Math.random() > 0.55,
@@ -80,7 +80,7 @@ export function Atmosphere() {
           if (mote.x < -0.05) mote.x = 1.05;
           if (mote.x > 1.05) mote.x = -0.05;
         }
-        ctx.globalAlpha = 0.18 + mote.z * 0.28;
+        ctx.globalAlpha = 0.1 + mote.z * 0.16;
         ctx.fillStyle = mote.warm ? "#f0c27a" : "#d6e4f5";
         ctx.beginPath();
         ctx.arc(mote.x * width, mote.y * height, mote.r * mote.z, 0, Math.PI * 2);

@@ -1,13 +1,23 @@
+import { HeroMedia } from "@/components/HeroMedia";
 import { OrbitalCanvas } from "@/components/OrbitalCanvas";
 
 export function Hero() {
   return (
     <section className="hero" id="top">
+      <HeroMedia />
       <OrbitalCanvas />
-      <div className="hero-grid" aria-hidden />
+      <div className="hero-scrim" aria-hidden />
+      <div className="hero-viewfinder" aria-hidden>
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="hero-telemetry" aria-hidden>
-        <span>FS · ARMILLARY 05</span>
-        <span>APOLLO / LEICA / 35MM</span>
+        <span>
+          <b className="live-dot" /> FS · OBSERVATORY 06
+        </span>
+        <span>LIVE · 35MM / TITANIUM</span>
       </div>
       <div className="hero-inner wrap">
         <div className="hero-kicker">

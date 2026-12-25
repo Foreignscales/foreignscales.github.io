@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Tilt } from "@/components/Tilt";
 import { copyText } from "@/lib/copy";
 import {
   cadenceOptions,
@@ -46,6 +47,7 @@ export function PromptConfigurator() {
   }
 
   return (
+    <Tilt>
     <section id="configurator" className="cockpit" aria-labelledby="configurator-title">
       <div className="cockpit-head">
         <p className="eyebrow">
@@ -126,7 +128,9 @@ export function PromptConfigurator() {
 
         <div className="cockpit-output">
           <div className="cockpit-output-bar">
-            <span>Live prompt</span>
+            <span>
+              <b className="live-dot" /> Live prompt
+            </span>
             <span>{niche.trim() || "Frontier AI"}</span>
           </div>
           <pre aria-live="polite">{prompt}</pre>
@@ -141,5 +145,6 @@ export function PromptConfigurator() {
         </div>
       </div>
     </section>
+    </Tilt>
   );
 }

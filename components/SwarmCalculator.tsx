@@ -1,6 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Tilt } from "@/components/Tilt";
+import { useAnimatedNumber } from "@/lib/animate";
 
 type RateCard = {
   id: string;
@@ -49,8 +51,15 @@ export function SwarmCalculator() {
   }
 
   const maxBar = Math.max(result.frontier, result.hybrid, 1);
+  const frontierShown = useAnimatedNumber(result.frontier);
+  const hybridShown = useAnimatedNumber(result.hybrid);
+  const savingsShown = useAnimatedNumber(result.savings);
+  const savingsPctShown = useAnimatedNumber(result.savingsPct);
+  const frontierBar = useAnimatedNumber((result.frontier / maxBar) * 100);
+  const hybridBar = useAnimatedNumber((result.hybrid / maxBar) * 100);
 
   return (
+    <Tilt>
     <section id="calculator" className="cockpit calculator" aria-labelledby="calculator-title">
       <div className="cockpit-head">
         <p className="eyebrow">
@@ -133,31 +142,38 @@ export function SwarmCalculator() {
 
         <div className="telemetry">
           <article>
-            <span>All-Frontier Monthly Cost</span>
-            <strong>{money(result.frontier)}</strong>
+            <span>
+              <b className="live-dot" /> All-Frontier Monthly Cost
+            </span>
+            <strong>{money(frontierShown)}</strong>
           </article>
           <article>
-            <span>Hybrid Planner + Swarm Cost</span>
-            <strong>{money(result.hybrid)}</strong>
+            <span>
+              <b className="live-dot" /> Hybrid Planner + Swarm Cost
+            </span>
+            <strong>{money(hybridShown)}</strong>
           </article>
           <article className="is-save">
-            <span>Monthly Savings</span>
+            <span>
+              <b className="live-dot" /> Monthly Savings
+            </span>
             <strong>
-              {money(result.savings)} · {result.savingsPct.toFixed(1)}%
+              {money(savingsShown)} · {savingsPctShown.toFixed(1)}%
             </strong>
           </article>
           <div className="bar-compare" aria-hidden>
             <div>
               <span>Frontier</span>
-              <i style={{ width: `${(result.frontier / maxBar) * 100}%` }} />
+              <i style={{ width: `${frontierBar}%` }} />
             </div>
             <div>
               <span>Hybrid</span>
-              <i className="is-hybrid" style={{ width: `${(result.hybrid / maxBar) * 100}%` }} />
+              <i className="is-hybrid" style={{ width: `${hybridBar}%` }} />
             </div>
           </div>
         </div>
       </div>
     </section>
+    </Tilt>
   );
 }

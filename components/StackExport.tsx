@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Tilt } from "@/components/Tilt";
 import { downloadBlob } from "@/lib/download";
 import { renderStackCard, type StackModule } from "@/lib/stackCard";
 
@@ -28,14 +29,22 @@ export function StackExport({
 
   return (
     <div className="stack-export">
-      <div className="stack-export-bar">
-        <p>
-          <strong>{count}</strong> selected
-        </p>
-        <button type="button" className="pill pill-solid" onClick={onExport} disabled={!count || busy}>
-          {busy ? "Rendering…" : "Export Stack Card (PNG)"}
-        </button>
-      </div>
+      <Tilt>
+        <div className="stack-export-bar">
+          <div className="stack-live-preview" aria-hidden>
+            <span className="stack-live-sheen" />
+            <em>
+              <b className="live-dot" /> Live card
+            </em>
+          </div>
+          <p>
+            <strong>{count}</strong> selected
+          </p>
+          <button type="button" className="pill pill-solid" onClick={onExport} disabled={!count || busy}>
+            {busy ? "Rendering…" : "Export Stack Card (PNG)"}
+          </button>
+        </div>
+      </Tilt>
 
       {preview ? (
         <div className="stack-modal" role="dialog" aria-modal="true" aria-label="Stack card preview">

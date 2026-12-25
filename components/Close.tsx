@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "@/components/icons";
+import { Tilt } from "@/components/Tilt";
 import { githubProfile, xProfile } from "@/lib/content";
 
 const disciplines = [
@@ -12,7 +13,7 @@ export function Close() {
   return (
     <section className="close" id="contact">
       <div className="halo" aria-hidden />
-      <div className="wrap close-inner">
+      <Tilt className="wrap close-inner">
         <p className="eyebrow">
           <span>05</span> In the open
         </p>
@@ -39,10 +40,12 @@ export function Close() {
             GitHub / Foreignscales <ArrowUpRight />
           </a>
         </div>
-      </div>
+      </Tilt>
       <footer className="footer">
         <div className="wrap footer-bar">
-          <span>Foreignscales</span>
+          <span>
+            <b className="live-dot" /> Foreignscales
+          </span>
           <span>Henry · packages, scripts, prompts, open workflows</span>
           <span>© {new Date().getFullYear()}</span>
         </div>

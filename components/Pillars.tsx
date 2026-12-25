@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArchMedia } from "@/components/ArchMedia";
 import { ArrowUpRight } from "@/components/icons";
+import { Tilt } from "@/components/Tilt";
 import { pillars } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
@@ -113,8 +114,33 @@ export function Pillars() {
     };
   }, []);
 
+  useEffect(() => {
+    if (reduce) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      document.querySelectorAll<HTMLElement>(".pillar").forEach((node) => {
+        const rect = node.getBoundingClientRect();
+        const view = window.innerHeight || 1;
+        const t = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - view / 2) / view));
+        node.style.setProperty("--scroll-tilt", `${t * -3.5}deg`);
+      });
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [reduce]);
+
   function onArchTilt(event: React.PointerEvent<HTMLElement>) {
-    if (event.pointerType !== "mouse" || reduce) return;
+    if (reduce) return;
     const node = event.currentTarget;
     const rect = node.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
@@ -147,6 +173,7 @@ export function Pillars() {
     >
       <div className="colonnade-stage">
         <div className="colonnade-wall" aria-hidden />
+        <div className="chamber-glow" aria-hidden />
         <div className="colonnade-copy">
           <h2>
             <span>Five worlds</span>
@@ -221,7 +248,7 @@ export function Pillars() {
           <motion.div
             id="pillar-detail"
             key={pillar.id}
-            className="detail"
+            className="detail-motion"
             role="region"
             aria-live="polite"
             aria-label={pillar.title}
@@ -230,6 +257,7 @@ export function Pillars() {
             exit={reduce ? undefined : { opacity: 0, y: -10 }}
             transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
+            <Tilt className="detail">
             <div>
               <p className="eyebrow">
                 <span>{pillar.index}</span> {pillar.title}
@@ -265,6 +293,7 @@ export function Pillars() {
                 </dl>
               ) : null}
             </div>
+            </Tilt>
           </motion.div>
         </AnimatePresence>
       </div>
