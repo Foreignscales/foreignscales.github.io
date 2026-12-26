@@ -13,6 +13,7 @@ export type Pillar = {
   floorLabel: string;
   archVideo: string;
   archPoster: string;
+  archLivePoster: string;
   kicker: string;
   essay: string;
   chips: string[];
@@ -41,6 +42,7 @@ export const pillars: Pillar[] = [
     floorLabel: "Frontier AI",
     archVideo: "/media/arches/arch-01-frontier.mp4",
     archPoster: "/media/arches/arch-01-frontier-frame.jpg",
+    archLivePoster: "/media/arches/arch-01-frontier-live.webp",
     kicker: "Midnight cobalt",
     essay:
       "A scoreboard, not a mood. Models get split into tasks a builder can re-run: what cleared, what failed, what the free tier actually reaches, and whether the demo survives a second look.",
@@ -70,6 +72,7 @@ export const pillars: Pillar[] = [
     floorLabel: "Reels",
     archVideo: "/media/arches/arch-02-reels-v4.mp4",
     archPoster: "/media/arches/arch-02-frame-v4.png",
+    archLivePoster: "/media/arches/arch-02-reels-v4-live.webp",
     kicker: "Amber night drive",
     essay:
       "High-impact motion for products, markets, and model launches. One claim, a handful of figures, a source line, and a grade you can recognize in the dark.",
@@ -100,6 +103,7 @@ export const pillars: Pillar[] = [
     floorLabel: "Trading",
     archVideo: "/media/arches/arch-03-center.mp4",
     archPoster: "/media/arches/arch-03-center-frame.jpg",
+    archLivePoster: "/media/arches/arch-03-center-live.webp",
     kicker: "Emerald and bronze",
     essay:
       "A Hyperliquid perps desk that runs on paper. Relative strength is ranked against BTC, a rule is tested with fees before it earns a seat, and the risk limits are written down where anyone can read them.",
@@ -130,6 +134,7 @@ export const pillars: Pillar[] = [
     floorLabel: "Essays",
     archVideo: "/media/arches/arch-04-editorial.mp4",
     archPoster: "/media/arches/arch-04-editorial-frame.jpg",
+    archLivePoster: "/media/arches/arch-04-editorial-live.webp",
     kicker: "Copperplate and gold",
     essay:
       "Long-form essays on X. Agent fleets, autonomy deals, valuation ladders, and the Friday scoreboard. The argument is the work. The engraving is how it enters the room.",
@@ -158,6 +163,7 @@ export const pillars: Pillar[] = [
     floorLabel: "Workflows",
     archVideo: "/media/arches/arch-05-workflows.mp4",
     archPoster: "/media/arches/arch-05-workflows-frame.jpg",
+    archLivePoster: "/media/arches/arch-05-workflows-live.webp",
     kicker: "Chrome and glass",
     essay:
       "Copy-ready prompts, guardrail checklists, and the same rules that shape the reels and the desk. Take the rule, not the aura.",

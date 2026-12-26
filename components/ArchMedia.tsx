@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
-export function ArchMedia({ video, poster }: { video: string; poster: string }) {
+export function ArchMedia({
+  video,
+  poster,
+  livePoster,
+}: {
+  video: string;
+  poster: string;
+  livePoster: string;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [mode, setMode] = useState<"waiting" | "playing" | "blocked">("waiting");
 
@@ -58,7 +66,7 @@ export function ArchMedia({ video, poster }: { video: string; poster: string }) 
 
   return (
     <span className="arch-media-stack">
-      <img className="arch-poster" src={poster} alt="" />
+      <img className="arch-poster" src={livePoster} alt="" />
       <span className="arch-sweep" aria-hidden />
       {mode !== "blocked" ? (
         <video

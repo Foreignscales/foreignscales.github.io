@@ -211,7 +211,11 @@ export function Pillars() {
                   <ArchCrown grand={focal} />
                   <span className="arch-shell">
                     <span className="arch-void">
-                      <ArchMedia video={item.archVideo} poster={item.archPoster} />
+                      <ArchMedia
+                        video={item.archVideo}
+                        poster={item.archPoster}
+                        livePoster={item.archLivePoster}
+                      />
                     </span>
                   </span>
                 </button>

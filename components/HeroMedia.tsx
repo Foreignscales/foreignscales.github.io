@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 
 const MOBILE = {
   poster: "/media/hero/hero-v6-mobile.jpg",
+  livePoster: "/media/hero/hero-v6-mobile-live.webp",
   video: "/media/hero/hero-v6-mobile.mp4",
 };
 const DESKTOP = {
@@ -122,7 +123,7 @@ export function HeroMedia() {
         <div className="hero-scene-stage">
           <picture>
             <source media="(min-width: 768px)" srcSet={DESKTOP.poster} />
-            <img className="hero-poster" src={MOBILE.poster} alt="" />
+            <img className="hero-poster" src={MOBILE.livePoster} alt="" />
           </picture>
           {ready && mode !== "blocked" ? (
             <video
